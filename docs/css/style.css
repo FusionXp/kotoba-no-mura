@@ -1,6 +1,6 @@
 @font-face {
   font-family: "DotGothic16";
-  src: url("../fonts/dotgothic16.woff") format("woff");
+  src: url("../fonts/dotgothic16.woff?v=3") format("woff");
   font-display: swap;
 }
 
@@ -584,41 +584,86 @@ kbd {
 
 /* Villager card */
 .villager-card {
-  width: min(560px, calc(100% - 32px));
+  position: fixed;
+  inset: 0;
+  width: min(720px, calc(100% - 32px));
+  height: fit-content;
+  max-height: calc(100vh - 32px);
   margin: auto;
-  padding: 28px;
+  padding: 0;
+  overflow: auto;
   border: 2px solid var(--gold);
-  border-radius: var(--radius);
+  border-radius: 14px;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 6px rgba(240, 192, 90, 0.12), 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
 .villager-card:popover-open {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-  animation: card-in 0.2s ease-out;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  animation: card-in 0.22s ease-out;
 }
 
 .villager-card::backdrop {
-  background: rgba(8, 10, 16, 0.7);
+  background: rgba(8, 10, 16, 0.75);
+  backdrop-filter: blur(3px);
+}
+
+.villager-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 20px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, #26344d 0%, #1a2232 100%);
+  border-right: 2px solid var(--line);
 }
 
 .villager-portrait {
-  flex-shrink: 0;
-  width: 144px;
-  height: 144px;
-  border-radius: 8px;
+  width: 160px;
+  height: 160px;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
   background: var(--bg);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+}
+
+.villager-place {
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.villager-place::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.villager-text {
+  padding: 32px 36px 30px 32px;
 }
 
 .villager-text h3 {
-  margin-bottom: 4px;
-  font-size: 28px;
+  margin-bottom: 10px;
+  font-size: 34px;
 }
 
 .villager-text h3 span {
+  margin-left: 6px;
   color: var(--gold);
 }
 
@@ -627,38 +672,78 @@ kbd {
 }
 
 .villager-meaning {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(229, 83, 61, 0.15);
+  color: #ff8a73 !important;
   font-family: var(--pixel-font);
-  color: var(--accent) !important;
 }
 
 .villager-role {
-  margin-bottom: 0;
-  color: var(--green) !important;
+  padding: 10px 14px;
+  border-left: 3px solid var(--green);
+  border-radius: 0 8px 8px 0;
+  background: rgba(132, 201, 111, 0.1);
+  color: var(--ink) !important;
+}
+
+.villager-label {
+  margin: 20px 0 8px;
+  color: var(--gold) !important;
+  font-family: var(--pixel-font);
+  font-size: 15px;
+}
+
+.villager-likes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.villager-likes li {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.villager-likes span {
+  color: var(--ink);
+  font-family: var(--pixel-font);
 }
 
 .villager-close {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 12px;
+  right: 12px;
   width: 44px;
   height: 44px;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: transparent;
+  background: var(--bg);
   color: var(--muted);
-  font-size: 28px;
+  font-size: 26px;
+  line-height: 1;
   cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .villager-close:hover {
-  background: var(--surface-2);
   color: var(--ink);
+  border-color: var(--gold);
+  transform: translateY(-1px);
 }
 
 @keyframes card-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(12px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -666,11 +751,28 @@ kbd {
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .villager-card:popover-open {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    grid-template-columns: 1fr;
+  }
+
+  .villager-side {
+    padding: 28px 20px 20px;
+    border-right: 0;
+    border-bottom: 2px solid var(--line);
+  }
+
+  .villager-portrait {
+    width: 128px;
+    height: 128px;
+  }
+
+  .villager-text {
+    padding: 24px 22px;
+  }
+
+  .villager-text h3 {
+    font-size: 28px;
   }
 }
 
