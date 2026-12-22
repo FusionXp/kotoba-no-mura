@@ -1,0 +1,144 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/casa_yuki.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/maquina_coser.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/florero.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/vitrina_dango.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/butsudan.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/alfombra_verde.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/kotatsu_azul.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/zabuton_rojo.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/zabuton_naranja.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/kimono_percha.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/chabudai_te.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/zabuton_morado.png" id="13_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(28.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(10.0, 3.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(52.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(28.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(44.0, 8.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(36.0, 6.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "casa_yuki"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="maquina_coser_40_64" type="Sprite2D" parent="Escenario"]
+position = Vector2(40.0, 64.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -11.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/maquina_coser_40_64"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/maquina_coser_40_64/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="florero_130_62" type="Sprite2D" parent="Escenario"]
+position = Vector2(130.0, 62.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -9.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/florero_130_62"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/florero_130_62/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="vitrina_dango_164_64" type="Sprite2D" parent="Escenario"]
+position = Vector2(164.0, 64.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/vitrina_dango_164_64"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/vitrina_dango_164_64/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="butsudan_222_64" type="Sprite2D" parent="Escenario"]
+position = Vector2(222.0, 64.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -19.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/butsudan_222_64"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/butsudan_222_64/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="alfombra_verde_100_146" type="Sprite2D" parent="Escenario"]
+z_index = -1
+position = Vector2(100.0, 146.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="kotatsu_azul_100_142" type="Sprite2D" parent="Escenario"]
+position = Vector2(100.0, 142.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/kotatsu_azul_100_142"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/kotatsu_azul_100_142/Colision"]
+position = Vector2(0.0, -4.0)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="zabuton_rojo_66_144" type="Sprite2D" parent="Escenario"]
+position = Vector2(66.0, 144.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="zabuton_naranja_134_144" type="Sprite2D" parent="Escenario"]
+position = Vector2(134.0, 144.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="kimono_percha_290_124" type="Sprite2D" parent="Escenario"]
+position = Vector2(290.0, 124.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -19.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/kimono_percha_290_124"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/kimono_percha_290_124/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="chabudai_te_230_154" type="Sprite2D" parent="Escenario"]
+position = Vector2(230.0, 154.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -9.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/chabudai_te_230_154"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/chabudai_te_230_154/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_6")
+
+[node name="zabuton_morado_230_170" type="Sprite2D" parent="Escenario"]
+position = Vector2(230.0, 170.0)
+texture = ExtResource("13_r")
+offset = Vector2(0.0, -4.0)

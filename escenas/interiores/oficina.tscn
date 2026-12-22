@@ -1,0 +1,100 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/oficina.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/escritorio_alcalde.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/sillon.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/globo.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/m_estante.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/m_planta.png" id="7_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(80.0, 10.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(24.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(12.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(28.0, 6.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "oficina"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="escritorio_alcalde_160_92" type="Sprite2D" parent="Escenario"]
+position = Vector2(160.0, 92.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/escritorio_alcalde_160_92"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/escritorio_alcalde_160_92/Colision"]
+position = Vector2(0.0, -5.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="sillon_120_150" type="Sprite2D" parent="Escenario"]
+position = Vector2(120.0, 150.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/sillon_120_150"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/sillon_120_150/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="sillon_200_150" type="Sprite2D" parent="Escenario"]
+position = Vector2(200.0, 150.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/sillon_200_150"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/sillon_200_150/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="globo_40_150" type="Sprite2D" parent="Escenario"]
+position = Vector2(40.0, 150.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/globo_40_150"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/globo_40_150/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="m_estante_290_80" type="Sprite2D" parent="Escenario"]
+position = Vector2(290.0, 80.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/m_estante_290_80"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/m_estante_290_80/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="m_planta_280_130" type="Sprite2D" parent="Escenario"]
+position = Vector2(280.0, 130.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/m_planta_280_130"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/m_planta_280_130/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")

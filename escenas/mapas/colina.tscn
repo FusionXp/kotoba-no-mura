@@ -1,0 +1,906 @@
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="Script" path="res://scripts/colina.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mapas/colina.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/templo.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/campanario.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/minka_0.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/apartamento.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/minka_1.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/kura.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/minka_2.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/minka_paja.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/pozo.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/kaki.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/toro.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/banca.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/jizo.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/letrero.png" id="16_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/arbusto.png" id="17_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/flores.png" id="18_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/bicicleta.png" id="19_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/buzon.png" id="20_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/barril.png" id="21_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/sacos.png" id="22_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/maceta.png" id="23_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/bambu.png" id="24_r"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/mapas/rio_colina.png" id="25_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mapas/cascada_colina.png" id="26_r"]
+
+[sub_resource type="Shader" id="Shader_rio"]
+code = "shader_type canvas_item;\nuniform float velocidad = 0.25;\nvoid fragment() {\n\tvec2 uv = UV;\n\tuv.y -= TIME * velocidad;\n\tuv.x += sin(uv.y * 25.0 + TIME * 2.0) * 0.006;\n\tCOLOR = texture(TEXTURE, uv);\n}\n"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rio"]
+shader = SubResource("Shader_rio")
+shader_parameter/velocidad = 0.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cascada"]
+shader = SubResource("Shader_rio")
+shader_parameter/velocidad = 1.6
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(140.0, 40.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(44.0, 12.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(96.0, 30.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(88.0, 40.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(56.0, 30.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(100.0, 32.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(22.0, 8.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(6.0, 3.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_9"]
+size = Vector2(8.0, 3.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
+size = Vector2(28.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11"]
+size = Vector2(10.0, 3.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12"]
+size = Vector2(12.0, 3.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13"]
+size = Vector2(16.0, 3.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14"]
+size = Vector2(12.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15"]
+size = Vector2(16.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16"]
+size = Vector2(4.0, 2.0)
+
+[node name="Colina" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+
+[node name="Suelo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Rio1" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_rio")
+position = Vector2(568.0, 0.0)
+texture = ExtResource("25_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 36, 196)
+
+[node name="Rio2" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_rio")
+position = Vector2(568.0, 242.0)
+texture = ExtResource("25_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 36, 89)
+
+[node name="Rio3" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_rio")
+position = Vector2(568.0, 381.0)
+texture = ExtResource("25_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 36, 179)
+
+[node name="Cascada" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_cascada")
+position = Vector2(568.0, 196.0)
+texture = ExtResource("26_r")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 36, 46)
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="templo_320_150" type="Sprite2D" parent="Escenario"]
+position = Vector2(320.0, 150.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -52.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/templo_320_150"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/templo_320_150/Colision"]
+position = Vector2(0.0, -20.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="campanario_450_152" type="Sprite2D" parent="Escenario"]
+position = Vector2(450.0, 152.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -32.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/campanario_450_152"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/campanario_450_152/Colision"]
+position = Vector2(0.0, -6.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="minka_0_70_298" type="Sprite2D" parent="Escenario"]
+position = Vector2(70.0, 298.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -37.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/minka_0_70_298"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/minka_0_70_298/Colision"]
+position = Vector2(0.0, -15.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="apartamento_190_298" type="Sprite2D" parent="Escenario"]
+position = Vector2(190.0, 298.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -44.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/apartamento_190_298"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/apartamento_190_298/Colision"]
+position = Vector2(0.0, -20.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="minka_1_440_298" type="Sprite2D" parent="Escenario"]
+position = Vector2(440.0, 298.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -37.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/minka_1_440_298"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/minka_1_440_298/Colision"]
+position = Vector2(0.0, -15.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="kura_535_298" type="Sprite2D" parent="Escenario"]
+position = Vector2(535.0, 298.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -36.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/kura_535_298"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/kura_535_298/Colision"]
+position = Vector2(0.0, -15.0)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="minka_2_90_520" type="Sprite2D" parent="Escenario"]
+position = Vector2(90.0, 520.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -37.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/minka_2_90_520"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/minka_2_90_520/Colision"]
+position = Vector2(0.0, -15.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="minka_2_230_520" type="Sprite2D" parent="Escenario"]
+position = Vector2(230.0, 520.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -37.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/minka_2_230_520"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/minka_2_230_520/Colision"]
+position = Vector2(0.0, -15.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="minka_paja_380_522" type="Sprite2D" parent="Escenario"]
+position = Vector2(380.0, 522.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -40.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/minka_paja_380_522"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/minka_paja_380_522/Colision"]
+position = Vector2(0.0, -16.0)
+shape = SubResource("RectangleShape2D_6")
+
+[node name="pozo_340_410" type="Sprite2D" parent="Escenario"]
+position = Vector2(340.0, 410.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pozo_340_410"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pozo_340_410/Colision"]
+position = Vector2(0.0, -4.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="kaki_40_420" type="Sprite2D" parent="Escenario"]
+position = Vector2(40.0, 420.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -27.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/kaki_40_420"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/kaki_40_420/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="kaki_200_420" type="Sprite2D" parent="Escenario"]
+position = Vector2(200.0, 420.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -27.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/kaki_200_420"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/kaki_200_420/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="kaki_510_430" type="Sprite2D" parent="Escenario"]
+position = Vector2(510.0, 430.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -27.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/kaki_510_430"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/kaki_510_430/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="kaki_470_470" type="Sprite2D" parent="Escenario"]
+position = Vector2(470.0, 470.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -27.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/kaki_470_470"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/kaki_470_470/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="kaki_520_524" type="Sprite2D" parent="Escenario"]
+position = Vector2(520.0, 524.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -27.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/kaki_520_524"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/kaki_520_524/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="toro_286_258" type="Sprite2D" parent="Escenario"]
+position = Vector2(286.0, 258.0)
+texture = ExtResource("13_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_286_258"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_286_258/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="toro_354_258" type="Sprite2D" parent="Escenario"]
+position = Vector2(354.0, 258.0)
+texture = ExtResource("13_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_354_258"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_354_258/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="toro_294_190" type="Sprite2D" parent="Escenario"]
+position = Vector2(294.0, 190.0)
+texture = ExtResource("13_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_294_190"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_294_190/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="toro_346_176" type="Sprite2D" parent="Escenario"]
+position = Vector2(346.0, 176.0)
+texture = ExtResource("13_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_346_176"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_346_176/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="banca_230_92" type="Sprite2D" parent="Escenario"]
+position = Vector2(230.0, 92.0)
+texture = ExtResource("14_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/banca_230_92"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/banca_230_92/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_10")
+
+[node name="jizo_286_124" type="Sprite2D" parent="Escenario"]
+position = Vector2(286.0, 124.0)
+texture = ExtResource("15_r")
+offset = Vector2(0.0, -10.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/jizo_286_124"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/jizo_286_124/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_11")
+
+[node name="letrero_246_96" type="Sprite2D" parent="Escenario"]
+position = Vector2(246.0, 96.0)
+texture = ExtResource("16_r")
+offset = Vector2(0.0, -8.0)
+
+[node name="letrero_16_334" type="Sprite2D" parent="Escenario"]
+position = Vector2(16.0, 334.0)
+texture = ExtResource("16_r")
+offset = Vector2(0.0, -8.0)
+
+[node name="arbusto_22_312" type="Sprite2D" parent="Escenario"]
+position = Vector2(22.0, 312.0)
+texture = ExtResource("17_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/arbusto_22_312"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/arbusto_22_312/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_12")
+
+[node name="arbusto_118_316" type="Sprite2D" parent="Escenario"]
+position = Vector2(118.0, 316.0)
+texture = ExtResource("17_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/arbusto_118_316"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/arbusto_118_316/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_12")
+
+[node name="flores_96_326" type="Sprite2D" parent="Escenario"]
+position = Vector2(96.0, 326.0)
+texture = ExtResource("18_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="flores_254_326" type="Sprite2D" parent="Escenario"]
+position = Vector2(254.0, 326.0)
+texture = ExtResource("18_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="bicicleta_246_312" type="Sprite2D" parent="Escenario"]
+position = Vector2(246.0, 312.0)
+texture = ExtResource("19_r")
+offset = Vector2(0.0, -8.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bicicleta_246_312"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bicicleta_246_312/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_13")
+
+[node name="buzon_102_316" type="Sprite2D" parent="Escenario"]
+position = Vector2(102.0, 316.0)
+texture = ExtResource("20_r")
+offset = Vector2(0.0, -9.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/buzon_102_316"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/buzon_102_316/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="barril_498_316" type="Sprite2D" parent="Escenario"]
+position = Vector2(498.0, 316.0)
+texture = ExtResource("21_r")
+offset = Vector2(0.0, -7.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/barril_498_316"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/barril_498_316/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_14")
+
+[node name="barril_510_322" type="Sprite2D" parent="Escenario"]
+position = Vector2(510.0, 322.0)
+texture = ExtResource("21_r")
+offset = Vector2(0.0, -7.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/barril_510_322"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/barril_510_322/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_14")
+
+[node name="banca_478_330" type="Sprite2D" parent="Escenario"]
+position = Vector2(478.0, 330.0)
+texture = ExtResource("14_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/banca_478_330"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/banca_478_330/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_10")
+
+[node name="flores_150_500" type="Sprite2D" parent="Escenario"]
+position = Vector2(150.0, 500.0)
+texture = ExtResource("18_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="flores_290_498" type="Sprite2D" parent="Escenario"]
+position = Vector2(290.0, 498.0)
+texture = ExtResource("18_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="flores_448_500" type="Sprite2D" parent="Escenario"]
+position = Vector2(448.0, 500.0)
+texture = ExtResource("18_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="arbusto_300_470" type="Sprite2D" parent="Escenario"]
+position = Vector2(300.0, 470.0)
+texture = ExtResource("17_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/arbusto_300_470"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/arbusto_300_470/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_12")
+
+[node name="arbusto_26_540" type="Sprite2D" parent="Escenario"]
+position = Vector2(26.0, 540.0)
+texture = ExtResource("17_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/arbusto_26_540"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/arbusto_26_540/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_12")
+
+[node name="sacos_628_500" type="Sprite2D" parent="Escenario"]
+position = Vector2(628.0, 500.0)
+texture = ExtResource("22_r")
+offset = Vector2(0.0, -8.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/sacos_628_500"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/sacos_628_500/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_15")
+
+[node name="maceta_628_390" type="Sprite2D" parent="Escenario"]
+position = Vector2(628.0, 390.0)
+texture = ExtResource("23_r")
+offset = Vector2(0.0, -7.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/maceta_628_390"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/maceta_628_390/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="bambu_171_119" type="Sprite2D" parent="Escenario"]
+position = Vector2(171.0, 119.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_171_119"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_171_119/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_103_189" type="Sprite2D" parent="Escenario"]
+position = Vector2(103.0, 189.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_103_189"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_103_189/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_19_173" type="Sprite2D" parent="Escenario"]
+position = Vector2(19.0, 173.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_19_173"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_19_173/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_75_67" type="Sprite2D" parent="Escenario"]
+position = Vector2(75.0, 67.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_75_67"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_75_67/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_52_82" type="Sprite2D" parent="Escenario"]
+position = Vector2(52.0, 82.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_52_82"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_52_82/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_107_174" type="Sprite2D" parent="Escenario"]
+position = Vector2(107.0, 174.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_107_174"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_107_174/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_75_151" type="Sprite2D" parent="Escenario"]
+position = Vector2(75.0, 151.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_75_151"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_75_151/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_151_80" type="Sprite2D" parent="Escenario"]
+position = Vector2(151.0, 80.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_151_80"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_151_80/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_158_117" type="Sprite2D" parent="Escenario"]
+position = Vector2(158.0, 117.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_158_117"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_158_117/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_15_109" type="Sprite2D" parent="Escenario"]
+position = Vector2(15.0, 109.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_15_109"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_15_109/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_116_125" type="Sprite2D" parent="Escenario"]
+position = Vector2(116.0, 125.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_116_125"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_116_125/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_58_153" type="Sprite2D" parent="Escenario"]
+position = Vector2(58.0, 153.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_58_153"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_58_153/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_52_72" type="Sprite2D" parent="Escenario"]
+position = Vector2(52.0, 72.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_52_72"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_52_72/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_47_167" type="Sprite2D" parent="Escenario"]
+position = Vector2(47.0, 167.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_47_167"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_47_167/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_44_87" type="Sprite2D" parent="Escenario"]
+position = Vector2(44.0, 87.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_44_87"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_44_87/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_12_55" type="Sprite2D" parent="Escenario"]
+position = Vector2(12.0, 55.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_12_55"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_12_55/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_65_109" type="Sprite2D" parent="Escenario"]
+position = Vector2(65.0, 109.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_65_109"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_65_109/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_54_96" type="Sprite2D" parent="Escenario"]
+position = Vector2(54.0, 96.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_54_96"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_54_96/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_86_134" type="Sprite2D" parent="Escenario"]
+position = Vector2(86.0, 134.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_86_134"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_86_134/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_62_192" type="Sprite2D" parent="Escenario"]
+position = Vector2(62.0, 192.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_62_192"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_62_192/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_185_106" type="Sprite2D" parent="Escenario"]
+position = Vector2(185.0, 106.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_185_106"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_185_106/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_58_104" type="Sprite2D" parent="Escenario"]
+position = Vector2(58.0, 104.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_58_104"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_58_104/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_110_130" type="Sprite2D" parent="Escenario"]
+position = Vector2(110.0, 130.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_110_130"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_110_130/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_17_146" type="Sprite2D" parent="Escenario"]
+position = Vector2(17.0, 146.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_17_146"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_17_146/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_118_96" type="Sprite2D" parent="Escenario"]
+position = Vector2(118.0, 96.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_118_96"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_118_96/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_49_121" type="Sprite2D" parent="Escenario"]
+position = Vector2(49.0, 121.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_49_121"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_49_121/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_28_138" type="Sprite2D" parent="Escenario"]
+position = Vector2(28.0, 138.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_28_138"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_28_138/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_89_54" type="Sprite2D" parent="Escenario"]
+position = Vector2(89.0, 54.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_89_54"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_89_54/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_164_140" type="Sprite2D" parent="Escenario"]
+position = Vector2(164.0, 140.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_164_140"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_164_140/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_28_133" type="Sprite2D" parent="Escenario"]
+position = Vector2(28.0, 133.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_28_133"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_28_133/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_102_132" type="Sprite2D" parent="Escenario"]
+position = Vector2(102.0, 132.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_102_132"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_102_132/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_135_134" type="Sprite2D" parent="Escenario"]
+position = Vector2(135.0, 134.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_135_134"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_135_134/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_59_177" type="Sprite2D" parent="Escenario"]
+position = Vector2(59.0, 177.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_59_177"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_59_177/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="bambu_132_99" type="Sprite2D" parent="Escenario"]
+position = Vector2(132.0, 99.0)
+texture = ExtResource("24_r")
+offset = Vector2(0.0, -26.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/bambu_132_99"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/bambu_132_99/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_16")
+
+[node name="letrero_190_70" type="Sprite2D" parent="Escenario"]
+position = Vector2(190.0, 70.0)
+texture = ExtResource("16_r")
+offset = Vector2(0.0, -7.0)

@@ -1,0 +1,695 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/titulo.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/cielo.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/estrella.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/halo.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/luna.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/nube.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/nube2.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/montanas_lejos.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/niebla.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/montanas_cerca.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/pueblo.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/farolillo.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/tren.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/luz_tren.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/campos.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/reflejo.png" id="16_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/hierba.png" id="17_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/titulo/rama.png" id="18_r"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
+blend_mode = 1
+
+[node name="Titulo" type="Node2D"]
+script = ExtResource("1_r")
+
+[node name="Paisaje" type="Node2D" parent="."]
+
+[node name="Cielo" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("2_r")
+centered = false
+position = Vector2(0.0, -240.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Estrellas" type="Node2D" parent="Paisaje/Cielo"]
+
+[node name="Estrella1" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(174.2, 85.1)
+scale = Vector2(0.62, 0.62)
+
+[node name="Estrella2" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(200.2, 15.1)
+scale = Vector2(0.8, 0.8)
+
+[node name="Estrella3" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(268.0, 59.7)
+scale = Vector2(0.51, 0.51)
+
+[node name="Estrella4" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(318.6, 108.2)
+scale = Vector2(0.62, 0.62)
+
+[node name="Estrella5" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(152.4, 147.0)
+scale = Vector2(0.92, 0.92)
+
+[node name="Estrella6" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(203.2, 199.7)
+scale = Vector2(0.58, 0.58)
+
+[node name="Estrella7" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(237.2, 154.4)
+scale = Vector2(0.76, 0.76)
+
+[node name="Estrella8" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(242.6, 136.0)
+scale = Vector2(0.53, 0.53)
+
+[node name="Estrella9" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(9.9, 199.1)
+scale = Vector2(0.65, 0.65)
+
+[node name="Estrella10" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(230.0, 202.1)
+scale = Vector2(0.74, 0.74)
+
+[node name="Estrella11" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(294.8, 90.8)
+scale = Vector2(0.86, 0.86)
+
+[node name="Estrella12" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(142.3, 215.2)
+scale = Vector2(0.9, 0.9)
+
+[node name="Estrella13" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(31.2, 31.3)
+scale = Vector2(0.94, 0.94)
+
+[node name="Estrella14" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(309.0, 100.3)
+scale = Vector2(0.61, 0.61)
+
+[node name="Estrella15" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(96.3, 116.7)
+scale = Vector2(0.81, 0.81)
+
+[node name="Estrella16" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(112.3, 134.6)
+scale = Vector2(0.69, 0.69)
+
+[node name="Estrella17" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(289.3, 156.9)
+scale = Vector2(0.79, 0.79)
+
+[node name="Estrella18" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(274.0, 227.9)
+scale = Vector2(0.96, 0.96)
+
+[node name="Estrella19" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(52.2, 197.9)
+scale = Vector2(0.84, 0.84)
+
+[node name="Estrella20" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(289.5, 130.9)
+scale = Vector2(0.98, 0.98)
+
+[node name="Estrella21" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(67.6, 191.3)
+scale = Vector2(0.86, 0.86)
+
+[node name="Estrella22" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(91.2, 14.6)
+scale = Vector2(0.79, 0.79)
+
+[node name="Estrella23" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(316.7, 20.4)
+scale = Vector2(0.93, 0.93)
+
+[node name="Estrella24" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(131.3, 34.7)
+scale = Vector2(0.9, 0.9)
+
+[node name="Estrella25" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(246.0, 200.7)
+scale = Vector2(0.65, 0.65)
+
+[node name="Estrella26" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(196.7, 10.3)
+scale = Vector2(0.52, 0.52)
+
+[node name="Estrella27" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(105.9, 202.6)
+scale = Vector2(0.86, 0.86)
+
+[node name="Estrella28" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(161.7, 229.7)
+scale = Vector2(0.99, 0.99)
+
+[node name="Estrella29" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(24.6, 137.9)
+scale = Vector2(0.65, 0.65)
+
+[node name="Estrella30" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(63.2, 93.8)
+scale = Vector2(0.52, 0.52)
+
+[node name="Estrella31" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(50.0, 9.8)
+scale = Vector2(0.81, 0.81)
+
+[node name="Estrella32" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(100.4, 220.5)
+scale = Vector2(0.93, 0.93)
+
+[node name="Estrella33" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(120.9, 105.9)
+scale = Vector2(0.95, 0.95)
+
+[node name="Estrella34" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(206.0, 137.0)
+scale = Vector2(0.76, 0.76)
+
+[node name="Estrella35" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(198.4, 216.3)
+scale = Vector2(0.78, 0.78)
+
+[node name="Estrella36" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(138.0, 165.7)
+scale = Vector2(0.75, 0.75)
+
+[node name="Estrella37" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(96.3, 224.9)
+scale = Vector2(0.62, 0.62)
+
+[node name="Estrella38" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(175.5, 2.6)
+scale = Vector2(0.76, 0.76)
+
+[node name="Estrella39" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(185.6, 4.6)
+scale = Vector2(0.71, 0.71)
+
+[node name="Estrella40" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(202.3, 13.8)
+scale = Vector2(0.81, 0.81)
+
+[node name="Estrella41" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(149.2, 156.2)
+scale = Vector2(0.81, 0.81)
+
+[node name="Estrella42" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(226.2, 169.7)
+scale = Vector2(0.68, 0.68)
+
+[node name="Estrella43" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(19.4, 155.5)
+scale = Vector2(0.51, 0.51)
+
+[node name="Estrella44" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(80.4, 105.0)
+scale = Vector2(0.98, 0.98)
+
+[node name="Estrella45" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(102.4, 83.7)
+scale = Vector2(0.8, 0.8)
+
+[node name="Estrella46" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(118.1, 137.0)
+scale = Vector2(0.66, 0.66)
+
+[node name="Estrella47" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(120.7, 177.6)
+scale = Vector2(0.65, 0.65)
+
+[node name="Estrella48" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(182.2, 169.1)
+scale = Vector2(0.51, 0.51)
+
+[node name="Estrella49" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(71.2, 184.9)
+scale = Vector2(0.66, 0.66)
+
+[node name="Estrella50" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(60.0, 100.1)
+scale = Vector2(0.62, 0.62)
+
+[node name="Estrella51" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(32.6, 74.1)
+scale = Vector2(0.85, 0.85)
+
+[node name="Estrella52" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(266.7, 100.8)
+scale = Vector2(0.67, 0.67)
+
+[node name="Estrella53" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(54.2, 77.4)
+scale = Vector2(0.93, 0.93)
+
+[node name="Estrella54" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(283.2, 103.8)
+scale = Vector2(0.83, 0.83)
+
+[node name="Estrella55" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(38.7, 121.8)
+scale = Vector2(0.61, 0.61)
+
+[node name="Estrella56" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(258.2, 192.8)
+scale = Vector2(0.6, 0.6)
+
+[node name="Estrella57" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(89.1, 185.7)
+scale = Vector2(0.59, 0.59)
+
+[node name="Estrella58" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(258.0, 79.4)
+scale = Vector2(0.82, 0.82)
+
+[node name="Estrella59" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(93.4, 182.6)
+scale = Vector2(0.56, 0.56)
+
+[node name="Estrella60" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(110.8, 95.9)
+scale = Vector2(0.64, 0.64)
+
+[node name="Estrella61" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(131.0, 211.7)
+scale = Vector2(0.71, 0.71)
+
+[node name="Estrella62" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(1.5, 217.0)
+scale = Vector2(0.58, 0.58)
+
+[node name="Estrella63" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(315.8, 99.9)
+scale = Vector2(0.94, 0.94)
+
+[node name="Estrella64" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(296.8, 51.1)
+scale = Vector2(0.98, 0.98)
+
+[node name="Estrella65" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(267.7, 152.5)
+scale = Vector2(0.87, 0.87)
+
+[node name="Estrella66" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(92.5, 78.4)
+scale = Vector2(0.76, 0.76)
+
+[node name="Estrella67" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(21.8, 135.4)
+scale = Vector2(0.61, 0.61)
+
+[node name="Estrella68" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(259.3, 10.4)
+scale = Vector2(0.64, 0.64)
+
+[node name="Estrella69" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(222.0, 212.5)
+scale = Vector2(0.95, 0.95)
+
+[node name="Estrella70" type="Sprite2D" parent="Paisaje/Cielo/Estrellas"]
+texture = ExtResource("3_r")
+position = Vector2(287.9, 132.7)
+scale = Vector2(0.95, 0.95)
+
+[node name="Halo" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("4_r")
+centered = false
+position = Vector2(392.0, -14.0)
+scale = Vector2(2.0, 2.0)
+material = SubResource("CanvasItemMaterial_1")
+
+[node name="Luna" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("5_r")
+centered = false
+position = Vector2(488.0, 68.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Nube1" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("6_r")
+centered = false
+position = Vector2(40.0, 40.0)
+scale = Vector2(2.0, 2.0)
+modulate = Color(1.0, 1.0, 1.0, 0.85)
+
+[node name="Nube2" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("7_r")
+centered = false
+position = Vector2(300.0, 90.0)
+scale = Vector2(2.0, 2.0)
+modulate = Color(1.0, 1.0, 1.0, 0.85)
+
+[node name="Nube3" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("6_r")
+centered = false
+position = Vector2(520.0, 20.0)
+scale = Vector2(2.0, 2.0)
+modulate = Color(1.0, 1.0, 1.0, 0.85)
+
+[node name="MontanasLejos" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("8_r")
+centered = false
+position = Vector2(0.0, 0.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Niebla1" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("9_r")
+centered = false
+position = Vector2(0.0, 228.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Niebla2" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("9_r")
+centered = false
+position = Vector2(640.0, 228.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="MontanasCerca" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("10_r")
+centered = false
+position = Vector2(0.0, 0.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Pueblito" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("11_r")
+centered = false
+position = Vector2(0.0, 0.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Farolillo1" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("12_r")
+centered = false
+position = Vector2(64.0, 270.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Brillo" type="Sprite2D" parent="Paisaje/Farolillo1"]
+texture = ExtResource("4_r")
+position = Vector2(2.0, 5.0)
+scale = Vector2(0.1, 0.1)
+material = SubResource("CanvasItemMaterial_1")
+modulate = Color(1.0, 0.6, 0.35, 1.0)
+
+[node name="Farolillo2" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("12_r")
+centered = false
+position = Vector2(120.0, 266.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Brillo" type="Sprite2D" parent="Paisaje/Farolillo2"]
+texture = ExtResource("4_r")
+position = Vector2(2.0, 5.0)
+scale = Vector2(0.1, 0.1)
+material = SubResource("CanvasItemMaterial_1")
+modulate = Color(1.0, 0.6, 0.35, 1.0)
+
+[node name="Farolillo3" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("12_r")
+centered = false
+position = Vector2(236.0, 276.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Brillo" type="Sprite2D" parent="Paisaje/Farolillo3"]
+texture = ExtResource("4_r")
+position = Vector2(2.0, 5.0)
+scale = Vector2(0.1, 0.1)
+material = SubResource("CanvasItemMaterial_1")
+modulate = Color(1.0, 0.6, 0.35, 1.0)
+
+[node name="Farolillo4" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("12_r")
+centered = false
+position = Vector2(520.0, 270.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Brillo" type="Sprite2D" parent="Paisaje/Farolillo4"]
+texture = ExtResource("4_r")
+position = Vector2(2.0, 5.0)
+scale = Vector2(0.1, 0.1)
+material = SubResource("CanvasItemMaterial_1")
+modulate = Color(1.0, 0.6, 0.35, 1.0)
+
+[node name="Farolillo5" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("12_r")
+centered = false
+position = Vector2(628.0, 278.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Brillo" type="Sprite2D" parent="Paisaje/Farolillo5"]
+texture = ExtResource("4_r")
+position = Vector2(2.0, 5.0)
+scale = Vector2(0.1, 0.1)
+material = SubResource("CanvasItemMaterial_1")
+modulate = Color(1.0, 0.6, 0.35, 1.0)
+
+[node name="Tren" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("13_r")
+centered = false
+position = Vector2(220.0, 274.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="LuzTren" type="Sprite2D" parent="Paisaje/Tren"]
+texture = ExtResource("14_r")
+centered = false
+position = Vector2(170.0, -6.0)
+material = SubResource("CanvasItemMaterial_1")
+
+[node name="Campos" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("15_r")
+centered = false
+position = Vector2(0.0, 0.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Reflejo" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("16_r")
+centered = false
+position = Vector2(494.0, 316.0)
+scale = Vector2(2.0, 2.0)
+material = SubResource("CanvasItemMaterial_1")
+
+[node name="Hierba" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("17_r")
+centered = false
+position = Vector2(0.0, 372.0)
+scale = Vector2(2.0, 2.0)
+offset = Vector2(0.0, -40.0)
+
+[node name="Rama" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("18_r")
+centered = false
+position = Vector2(-6.0, -60.0)
+scale = Vector2(2.0, 2.0)
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+
+[node name="Letra1" type="Label" parent="Interfaz"]
+offset_left = 192
+offset_top = 10
+offset_right = 256
+offset_bottom = 82
+text = "言"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1.0, 0.9529, 0.8392, 1.0)
+theme_override_colors/font_outline_color = Color(0.1686, 0.1137, 0.2902, 1.0)
+theme_override_constants/outline_size = 12
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 56
+pivot_offset = Vector2(32.0, 36.0)
+theme_override_constants/shadow_offset_y = 4
+theme_override_colors/font_shadow_color = Color(0.05, 0.03, 0.12, 0.6)
+
+[node name="Letra2" type="Label" parent="Interfaz"]
+offset_left = 256
+offset_top = 10
+offset_right = 320
+offset_bottom = 82
+text = "葉"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1.0, 0.9529, 0.8392, 1.0)
+theme_override_colors/font_outline_color = Color(0.1686, 0.1137, 0.2902, 1.0)
+theme_override_constants/outline_size = 12
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 56
+pivot_offset = Vector2(32.0, 36.0)
+theme_override_constants/shadow_offset_y = 4
+theme_override_colors/font_shadow_color = Color(0.05, 0.03, 0.12, 0.6)
+
+[node name="Letra3" type="Label" parent="Interfaz"]
+offset_left = 320
+offset_top = 10
+offset_right = 384
+offset_bottom = 82
+text = "の"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1.0, 0.9529, 0.8392, 1.0)
+theme_override_colors/font_outline_color = Color(0.1686, 0.1137, 0.2902, 1.0)
+theme_override_constants/outline_size = 12
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 56
+pivot_offset = Vector2(32.0, 36.0)
+theme_override_constants/shadow_offset_y = 4
+theme_override_colors/font_shadow_color = Color(0.05, 0.03, 0.12, 0.6)
+
+[node name="Letra4" type="Label" parent="Interfaz"]
+offset_left = 384
+offset_top = 10
+offset_right = 448
+offset_bottom = 82
+text = "村"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1.0, 0.9529, 0.8392, 1.0)
+theme_override_colors/font_outline_color = Color(0.1686, 0.1137, 0.2902, 1.0)
+theme_override_constants/outline_size = 12
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 56
+pivot_offset = Vector2(32.0, 36.0)
+theme_override_constants/shadow_offset_y = 4
+theme_override_colors/font_shadow_color = Color(0.05, 0.03, 0.12, 0.6)
+
+[node name="Linea" type="ColorRect" parent="Interfaz"]
+offset_left = 200
+offset_top = 84
+offset_right = 440
+offset_bottom = 86
+color = Color(0.949, 0.7569, 0.3059, 1.0)
+
+[node name="Subtitulo" type="Label" parent="Interfaz"]
+offset_left = 0
+offset_top = 88
+offset_right = 640
+offset_bottom = 120
+text = "Kotoba no Mura"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.949, 0.7569, 0.3059, 1.0)
+theme_override_colors/font_outline_color = Color(0.1686, 0.1137, 0.2902, 1.0)
+theme_override_constants/outline_size = 8
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 24
+
+[node name="Subtitulo2" type="Label" parent="Interfaz"]
+offset_left = 0
+offset_top = 116
+offset_right = 640
+offset_bottom = 140
+text = "El pueblo de las palabras"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1.0, 0.9529, 0.8392, 1.0)
+theme_override_colors/font_outline_color = Color(0.1686, 0.1137, 0.2902, 1.0)
+theme_override_constants/outline_size = 6
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 16
+
+[node name="Menu" type="VBoxContainer" parent="Interfaz"]
+offset_left = 220
+offset_top = 150
+offset_right = 420
+offset_bottom = 330
+theme_override_constants/separation = 5
+
+[node name="NuevaPartida" type="Button" parent="Interfaz/Menu"]
+custom_minimum_size = Vector2(200.0, 30.0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Nueva partida"
+
+[node name="CargarPartida" type="Button" parent="Interfaz/Menu"]
+custom_minimum_size = Vector2(200.0, 30.0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Cargar partida"
+
+[node name="Opciones" type="Button" parent="Interfaz/Menu"]
+custom_minimum_size = Vector2(200.0, 30.0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Opciones"
+
+[node name="Creditos" type="Button" parent="Interfaz/Menu"]
+custom_minimum_size = Vector2(200.0, 30.0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Créditos"
+
+[node name="Salir" type="Button" parent="Interfaz/Menu"]
+custom_minimum_size = Vector2(200.0, 30.0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Salir"
+
+[node name="Cortina" type="ColorRect" parent="Interfaz"]
+offset_right = 640
+offset_bottom = 360
+mouse_filter = 2
+color = Color(0.027, 0.024, 0.1, 0.0)

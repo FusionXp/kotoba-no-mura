@@ -1,0 +1,60 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Kotoba no Mura"
+config/description="Juego pixel art para aprender japonés desde cero."
+config/version="0.1"
+run/main_scene="res://escenas/ui/titulo.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.07, 0.055, 0.125, 1)
+boot_splash/show_image=false
+config/icon="res://assets/icono.png"
+config/windows_native_icon="res://assets/icono.ico"
+
+[audio]
+
+general/text_to_speech=true
+
+[autoload]
+
+Juego="*res://scripts/juego.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/scale_mode="integer"
+
+[gui]
+
+theme/custom_font="res://assets/fuentes/DotGothic16-Regular.ttf"
+
+[importer_defaults]
+
+wav={
+"compress/mode": 2
+}
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+2d/snap/snap_2d_transforms_to_pixel=true

@@ -1,0 +1,119 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/templo.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/altar_templo.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/mokugyo.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/taiko.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/zabuton_morado.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/andon.png" id="7_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(76.0, 12.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(20.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(22.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(12.0, 3.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "templo"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="altar_templo_160_84" type="Sprite2D" parent="Escenario"]
+position = Vector2(160.0, 84.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -23.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/altar_templo_160_84"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/altar_templo_160_84/Colision"]
+position = Vector2(0.0, -6.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="mokugyo_110_96" type="Sprite2D" parent="Escenario"]
+position = Vector2(110.0, 96.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -9.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/mokugyo_110_96"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/mokugyo_110_96/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="taiko_252_76" type="Sprite2D" parent="Escenario"]
+position = Vector2(252.0, 76.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/taiko_252_76"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/taiko_252_76/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="zabuton_morado_130_128" type="Sprite2D" parent="Escenario"]
+position = Vector2(130.0, 128.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="zabuton_morado_130_152" type="Sprite2D" parent="Escenario"]
+position = Vector2(130.0, 152.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="zabuton_morado_160_128" type="Sprite2D" parent="Escenario"]
+position = Vector2(160.0, 128.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="zabuton_morado_160_152" type="Sprite2D" parent="Escenario"]
+position = Vector2(160.0, 152.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="zabuton_morado_190_128" type="Sprite2D" parent="Escenario"]
+position = Vector2(190.0, 128.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="zabuton_morado_190_152" type="Sprite2D" parent="Escenario"]
+position = Vector2(190.0, 152.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="andon_40_120" type="Sprite2D" parent="Escenario"]
+position = Vector2(40.0, 120.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/andon_40_120"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/andon_40_120/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="andon_280_120" type="Sprite2D" parent="Escenario"]
+position = Vector2(280.0, 120.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/andon_280_120"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/andon_280_120/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_4")

@@ -1,0 +1,153 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/casa_tanaka.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/m_tele.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/olla_ramen.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/poster_beisbol.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/estante_sake.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/caja_cervezas.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/alfombra_azul.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/mesa_baja.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/zabuton_verde.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/zabuton_naranja.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/m_radio.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/ficus.png" id="13_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(28.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(20.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(34.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(24.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(48.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(16.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(12.0, 4.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "casa_tanaka"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="m_tele_36_72" type="Sprite2D" parent="Escenario"]
+position = Vector2(36.0, 72.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/m_tele_36_72"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/m_tele_36_72/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="olla_ramen_100_64" type="Sprite2D" parent="Escenario"]
+position = Vector2(100.0, 64.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -8.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/olla_ramen_100_64"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/olla_ramen_100_64/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="poster_beisbol_190_36" type="Sprite2D" parent="Escenario"]
+z_index = -1
+position = Vector2(190.0, 36.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="estante_sake_228_62" type="Sprite2D" parent="Escenario"]
+position = Vector2(228.0, 62.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -17.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/estante_sake_228_62"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/estante_sake_228_62/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="caja_cervezas_288_66" type="Sprite2D" parent="Escenario"]
+position = Vector2(288.0, 66.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -7.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/caja_cervezas_288_66"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/caja_cervezas_288_66/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="alfombra_azul_160_152" type="Sprite2D" parent="Escenario"]
+z_index = -1
+position = Vector2(160.0, 152.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -15.0)
+
+[node name="mesa_baja_160_140" type="Sprite2D" parent="Escenario"]
+position = Vector2(160.0, 140.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -8.5)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/mesa_baja_160_140"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/mesa_baja_160_140/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="zabuton_verde_124_140" type="Sprite2D" parent="Escenario"]
+position = Vector2(124.0, 140.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="zabuton_verde_196_140" type="Sprite2D" parent="Escenario"]
+position = Vector2(196.0, 140.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="zabuton_naranja_160_158" type="Sprite2D" parent="Escenario"]
+position = Vector2(160.0, 158.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="m_radio_40_160" type="Sprite2D" parent="Escenario"]
+position = Vector2(40.0, 160.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/m_radio_40_160"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/m_radio_40_160/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_6")
+
+[node name="ficus_296_178" type="Sprite2D" parent="Escenario"]
+position = Vector2(296.0, 178.0)
+texture = ExtResource("13_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/ficus_296_178"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/ficus_296_178/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_7")

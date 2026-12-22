@@ -1,0 +1,147 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/konbini.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/sombra.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_piel.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_base.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_pantalon.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_ropa_1.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_pelo_6.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_accesorio_6.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/gondola.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/mostrador.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/revistero.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/planta_grande.png" id="13_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(60.0, 10.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(92.0, 12.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(18.0, 3.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(12.0, 4.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "konbini"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Vecinos" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="rei" type="Node2D" parent="Vecinos"]
+position = Vector2(196.0, 84.0)
+
+[node name="Sombra" type="Sprite2D" parent="Vecinos/rei"]
+position = Vector2(0.0, -1.0)
+texture = ExtResource("3_r")
+
+[node name="Piel" type="Sprite2D" parent="Vecinos/rei"]
+modulate = Color(0.9647, 0.8627, 0.7843, 1.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="Base" type="Sprite2D" parent="Vecinos/rei"]
+modulate = Color(1.0, 1.0, 1.0, 1.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="Pantalon" type="Sprite2D" parent="Vecinos/rei"]
+modulate = Color(0.1176, 0.1176, 0.149, 1.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="Ropa_1" type="Sprite2D" parent="Vecinos/rei"]
+modulate = Color(0.1647, 0.149, 0.1882, 1.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="Pelo_6" type="Sprite2D" parent="Vecinos/rei"]
+modulate = Color(0.1176, 0.102, 0.1412, 1.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="Accesorio_6" type="Sprite2D" parent="Vecinos/rei"]
+modulate = Color(1.0, 1.0, 1.0, 1.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="gondola_84_112" type="Sprite2D" parent="Escenario"]
+position = Vector2(84.0, 112.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -15.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/gondola_84_112"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/gondola_84_112/Colision"]
+position = Vector2(0.0, -5.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="gondola_84_160" type="Sprite2D" parent="Escenario"]
+position = Vector2(84.0, 160.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -15.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/gondola_84_160"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/gondola_84_160/Colision"]
+position = Vector2(0.0, -5.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="mostrador_244_72" type="Sprite2D" parent="Escenario"]
+position = Vector2(244.0, 72.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/mostrador_244_72"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/mostrador_244_72/Colision"]
+position = Vector2(0.0, -6.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="revistero_290_150" type="Sprite2D" parent="Escenario"]
+position = Vector2(290.0, 150.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/revistero_290_150"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/revistero_290_150/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="planta_grande_300_182" type="Sprite2D" parent="Escenario"]
+position = Vector2(300.0, 182.0)
+texture = ExtResource("13_r")
+offset = Vector2(0.0, -15.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/planta_grande_300_182"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/planta_grande_300_182/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")

@@ -1,0 +1,99 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/escuela_pasillo.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/horario_clases.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/lavamanos.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/vitrina_trofeos.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/getabako.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/banco.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/ficus.png" id="8_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(32.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(34.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(60.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(44.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(12.0, 4.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "escuela_pasillo"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="horario_clases_22_32" type="Sprite2D" parent="Escenario"]
+z_index = -1
+position = Vector2(22.0, 32.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="lavamanos_110_64" type="Sprite2D" parent="Escenario"]
+position = Vector2(110.0, 64.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/lavamanos_110_64"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/lavamanos_110_64/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="vitrina_trofeos_212_62" type="Sprite2D" parent="Escenario"]
+position = Vector2(212.0, 62.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/vitrina_trofeos_212_62"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/vitrina_trofeos_212_62/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="getabako_48_184" type="Sprite2D" parent="Escenario"]
+position = Vector2(48.0, 184.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/getabako_48_184"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/getabako_48_184/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="banco_226_168" type="Sprite2D" parent="Escenario"]
+position = Vector2(226.0, 168.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -7.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/banco_226_168"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/banco_226_168/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="ficus_300_182" type="Sprite2D" parent="Escenario"]
+position = Vector2(300.0, 182.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/ficus_300_182"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/ficus_300_182/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_5")

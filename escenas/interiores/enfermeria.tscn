@@ -1,0 +1,101 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/enfermeria.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/camilla.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/fichero.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/botiquin.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/escritorio_profe.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/silla_simple.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/ficus.png" id="8_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(46.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(22.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(44.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(12.0, 4.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "enfermeria"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="camilla_64_112" type="Sprite2D" parent="Escenario"]
+position = Vector2(64.0, 112.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -11.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/camilla_64_112"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/camilla_64_112/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="camilla_64_160" type="Sprite2D" parent="Escenario"]
+position = Vector2(64.0, 160.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -11.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/camilla_64_160"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/camilla_64_160/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="fichero_160_64" type="Sprite2D" parent="Escenario"]
+position = Vector2(160.0, 64.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/fichero_160_64"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/fichero_160_64/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="botiquin_204_30" type="Sprite2D" parent="Escenario"]
+z_index = -1
+position = Vector2(204.0, 30.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="escritorio_profe_262_70" type="Sprite2D" parent="Escenario"]
+position = Vector2(262.0, 70.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/escritorio_profe_262_70"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/escritorio_profe_262_70/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="silla_simple_262_92" type="Sprite2D" parent="Escenario"]
+position = Vector2(262.0, 92.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -10.0)
+
+[node name="ficus_300_182" type="Sprite2D" parent="Escenario"]
+position = Vector2(300.0, 182.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/ficus_300_182"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/ficus_300_182/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")

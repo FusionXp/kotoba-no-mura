@@ -1,0 +1,117 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/casa_arriba.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/escalera_bajada.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/estante_libros_alto.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/lampara_pie.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/maletas.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/poster_montana.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/chabudai_te.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/zabuton_azul.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/ficus.png" id="10_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(32.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(8.0, 3.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(24.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(36.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(12.0, 4.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "casa_arriba"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="escalera_bajada_40_90" type="Sprite2D" parent="Escenario"]
+z_index = -1
+position = Vector2(40.0, 90.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="estante_libros_alto_160_62" type="Sprite2D" parent="Escenario"]
+position = Vector2(160.0, 62.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -21.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/estante_libros_alto_160_62"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/estante_libros_alto_160_62/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="lampara_pie_182_64" type="Sprite2D" parent="Escenario"]
+position = Vector2(182.0, 64.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -16.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/lampara_pie_182_64"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/lampara_pie_182_64/Colision"]
+position = Vector2(0.0, -1.5)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="maletas_290_70" type="Sprite2D" parent="Escenario"]
+position = Vector2(290.0, 70.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -11.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/maletas_290_70"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/maletas_290_70/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="poster_montana_262_32" type="Sprite2D" parent="Escenario"]
+z_index = -1
+position = Vector2(262.0, 32.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="chabudai_te_162_140" type="Sprite2D" parent="Escenario"]
+position = Vector2(162.0, 140.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -9.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/chabudai_te_162_140"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/chabudai_te_162_140/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="zabuton_azul_130_140" type="Sprite2D" parent="Escenario"]
+position = Vector2(130.0, 140.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="zabuton_azul_194_140" type="Sprite2D" parent="Escenario"]
+position = Vector2(194.0, 140.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="ficus_300_178" type="Sprite2D" parent="Escenario"]
+position = Vector2(300.0, 178.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/ficus_300_178"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/ficus_300_178/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_5")

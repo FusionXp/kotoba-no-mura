@@ -1,0 +1,720 @@
+[gd_scene load_steps=37 format=3]
+
+[ext_resource type="Script" path="res://scripts/montana.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/mapas/montana.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/hokora_nieve.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/torii_nieve.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/toro_nieve.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/jizo_nieve.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/cabana_nieve.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/letrero_nieve.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/munieco_nieve.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/pino_nieve.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/pino_nieve_chico.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/roca_nieve.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/kamakura.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/trineo.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/conejo_nieve.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/ema_nieve.png" id="16_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/puesto_amazake.png" id="17_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/banca_nieve.png" id="18_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/expendedora_nieve.png" id="19_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/lena_nieve.png" id="20_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/cubo_pesca.png" id="21_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(34.0, 10.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(12.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(8.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(10.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(96.0, 30.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(4.0, 2.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(8.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(6.0, 5.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_9"]
+size = Vector2(20.0, 8.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
+size = Vector2(40.0, 12.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11"]
+size = Vector2(30.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12"]
+size = Vector2(34.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13"]
+size = Vector2(40.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14"]
+size = Vector2(12.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15"]
+size = Vector2(28.0, 6.0)
+
+[node name="Montana" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+
+[node name="Suelo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="hokora_nieve_320_204" type="Sprite2D" parent="Escenario"]
+position = Vector2(320.0, 204.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -21.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/hokora_nieve_320_204"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/hokora_nieve_320_204/Colision"]
+position = Vector2(0.0, -5.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="torii_nieve_320_292" type="Sprite2D" parent="Escenario"]
+position = Vector2(320.0, 292.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -31.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/torii_nieve_320_292"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/torii_nieve_320_292/Colision"]
+position = Vector2(-25.0, -3.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Forma2" type="CollisionShape2D" parent="Escenario/torii_nieve_320_292/Colision"]
+position = Vector2(25.0, -3.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="toro_nieve_294_238" type="Sprite2D" parent="Escenario"]
+position = Vector2(294.0, 238.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_nieve_294_238"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_nieve_294_238/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="toro_nieve_346_238" type="Sprite2D" parent="Escenario"]
+position = Vector2(346.0, 238.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_nieve_346_238"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_nieve_346_238/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="jizo_nieve_210_236" type="Sprite2D" parent="Escenario"]
+position = Vector2(210.0, 236.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/jizo_nieve_210_236"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/jizo_nieve_210_236/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="jizo_nieve_226_236" type="Sprite2D" parent="Escenario"]
+position = Vector2(226.0, 236.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/jizo_nieve_226_236"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/jizo_nieve_226_236/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="jizo_nieve_242_236" type="Sprite2D" parent="Escenario"]
+position = Vector2(242.0, 236.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/jizo_nieve_242_236"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/jizo_nieve_242_236/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="cabana_nieve_540_468" type="Sprite2D" parent="Escenario"]
+position = Vector2(540.0, 468.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -41.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/cabana_nieve_540_468"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/cabana_nieve_540_468/Colision"]
+position = Vector2(0.0, -15.0)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="letrero_nieve_300_532" type="Sprite2D" parent="Escenario"]
+position = Vector2(300.0, 532.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -7.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/letrero_nieve_300_532"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/letrero_nieve_300_532/Colision"]
+position = Vector2(0.0, -1.0)
+shape = SubResource("RectangleShape2D_6")
+
+[node name="yukidaruma" type="Sprite2D" parent="Escenario"]
+visible = false
+position = Vector2(110.0, 466.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -10.0)
+
+[node name="pino_nieve_24_214" type="Sprite2D" parent="Escenario"]
+position = Vector2(24.0, 214.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_24_214"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_24_214/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_64_230" type="Sprite2D" parent="Escenario"]
+position = Vector2(64.0, 230.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_64_230"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_64_230/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_160_212" type="Sprite2D" parent="Escenario"]
+position = Vector2(160.0, 212.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_160_212"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_160_212/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_258_214" type="Sprite2D" parent="Escenario"]
+position = Vector2(258.0, 214.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_258_214"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_258_214/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_398_216" type="Sprite2D" parent="Escenario"]
+position = Vector2(398.0, 216.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_398_216"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_398_216/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_604_212" type="Sprite2D" parent="Escenario"]
+position = Vector2(604.0, 212.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_604_212"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_604_212/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_628_252" type="Sprite2D" parent="Escenario"]
+position = Vector2(628.0, 252.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_628_252"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_628_252/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_616_404" type="Sprite2D" parent="Escenario"]
+position = Vector2(616.0, 404.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_616_404"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_616_404/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_628_470" type="Sprite2D" parent="Escenario"]
+position = Vector2(628.0, 470.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_628_470"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_628_470/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_586_546" type="Sprite2D" parent="Escenario"]
+position = Vector2(586.0, 546.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_586_546"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_586_546/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_22_446" type="Sprite2D" parent="Escenario"]
+position = Vector2(22.0, 446.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_22_446"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_22_446/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_30_524" type="Sprite2D" parent="Escenario"]
+position = Vector2(30.0, 524.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_30_524"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_30_524/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_84_552" type="Sprite2D" parent="Escenario"]
+position = Vector2(84.0, 552.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_84_552"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_84_552/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_252_526" type="Sprite2D" parent="Escenario"]
+position = Vector2(252.0, 526.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_252_526"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_252_526/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_424_546" type="Sprite2D" parent="Escenario"]
+position = Vector2(424.0, 546.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -24.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_424_546"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_424_546/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_7")
+
+[node name="pino_nieve_chico_112_222" type="Sprite2D" parent="Escenario"]
+position = Vector2(112.0, 222.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_112_222"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_112_222/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_204_226" type="Sprite2D" parent="Escenario"]
+position = Vector2(204.0, 226.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_204_226"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_204_226/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_446_228" type="Sprite2D" parent="Escenario"]
+position = Vector2(446.0, 228.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_446_228"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_446_228/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_560_226" type="Sprite2D" parent="Escenario"]
+position = Vector2(560.0, 226.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_560_226"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_560_226/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_252_466" type="Sprite2D" parent="Escenario"]
+position = Vector2(252.0, 466.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_252_466"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_252_466/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_196_512" type="Sprite2D" parent="Escenario"]
+position = Vector2(196.0, 512.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_196_512"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_196_512/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_136_528" type="Sprite2D" parent="Escenario"]
+position = Vector2(136.0, 528.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_136_528"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_136_528/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_624_330" type="Sprite2D" parent="Escenario"]
+position = Vector2(624.0, 330.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_624_330"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_624_330/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_30_360" type="Sprite2D" parent="Escenario"]
+position = Vector2(30.0, 360.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_30_360"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_30_360/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_472_416" type="Sprite2D" parent="Escenario"]
+position = Vector2(472.0, 416.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_472_416"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_472_416/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_380_504" type="Sprite2D" parent="Escenario"]
+position = Vector2(380.0, 504.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_380_504"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_380_504/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="pino_nieve_chico_40_274" type="Sprite2D" parent="Escenario"]
+position = Vector2(40.0, 274.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -18.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/pino_nieve_chico_40_274"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/pino_nieve_chico_40_274/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_8")
+
+[node name="roca_nieve_96_430" type="Sprite2D" parent="Escenario"]
+position = Vector2(96.0, 430.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/roca_nieve_96_430"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/roca_nieve_96_430/Colision"]
+position = Vector2(0.0, -4.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="roca_nieve_258_302" type="Sprite2D" parent="Escenario"]
+position = Vector2(258.0, 302.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/roca_nieve_258_302"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/roca_nieve_258_302/Colision"]
+position = Vector2(0.0, -4.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="roca_nieve_384_284" type="Sprite2D" parent="Escenario"]
+position = Vector2(384.0, 284.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/roca_nieve_384_284"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/roca_nieve_384_284/Colision"]
+position = Vector2(0.0, -4.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="roca_nieve_604_372" type="Sprite2D" parent="Escenario"]
+position = Vector2(604.0, 372.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/roca_nieve_604_372"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/roca_nieve_604_372/Colision"]
+position = Vector2(0.0, -4.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="roca_nieve_456_524" type="Sprite2D" parent="Escenario"]
+position = Vector2(456.0, 524.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/roca_nieve_456_524"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/roca_nieve_456_524/Colision"]
+position = Vector2(0.0, -4.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="roca_nieve_166_470" type="Sprite2D" parent="Escenario"]
+position = Vector2(166.0, 470.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/roca_nieve_166_470"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/roca_nieve_166_470/Colision"]
+position = Vector2(0.0, -4.0)
+shape = SubResource("RectangleShape2D_9")
+
+[node name="toro_nieve_296_350" type="Sprite2D" parent="Escenario"]
+position = Vector2(296.0, 350.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_nieve_296_350"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_nieve_296_350/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="toro_nieve_346_350" type="Sprite2D" parent="Escenario"]
+position = Vector2(346.0, 350.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_nieve_346_350"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_nieve_346_350/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="toro_nieve_296_410" type="Sprite2D" parent="Escenario"]
+position = Vector2(296.0, 410.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_nieve_296_410"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_nieve_296_410/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="toro_nieve_346_410" type="Sprite2D" parent="Escenario"]
+position = Vector2(346.0, 410.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_nieve_346_410"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_nieve_346_410/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="toro_nieve_296_470" type="Sprite2D" parent="Escenario"]
+position = Vector2(296.0, 470.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_nieve_296_470"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_nieve_296_470/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="toro_nieve_346_470" type="Sprite2D" parent="Escenario"]
+position = Vector2(346.0, 470.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/toro_nieve_346_470"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/toro_nieve_346_470/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="kamakura_200_432" type="Sprite2D" parent="Escenario"]
+position = Vector2(200.0, 432.0)
+texture = ExtResource("13_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/kamakura_200_432"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/kamakura_200_432/Colision"]
+position = Vector2(0.0, -6.0)
+shape = SubResource("RectangleShape2D_10")
+
+[node name="trineo_236_444" type="Sprite2D" parent="Escenario"]
+position = Vector2(236.0, 444.0)
+texture = ExtResource("14_r")
+offset = Vector2(0.0, -5.0)
+
+[node name="conejo_nieve_368_300" type="Sprite2D" parent="Escenario"]
+position = Vector2(368.0, 300.0)
+texture = ExtResource("15_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="conejo_nieve_384_304" type="Sprite2D" parent="Escenario"]
+position = Vector2(384.0, 304.0)
+texture = ExtResource("15_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="conejo_nieve_168_540" type="Sprite2D" parent="Escenario"]
+position = Vector2(168.0, 540.0)
+texture = ExtResource("15_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="ema_nieve_386_236" type="Sprite2D" parent="Escenario"]
+position = Vector2(386.0, 236.0)
+texture = ExtResource("16_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/ema_nieve_386_236"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/ema_nieve_386_236/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_11")
+
+[node name="puesto_amazake_450_470" type="Sprite2D" parent="Escenario"]
+position = Vector2(450.0, 470.0)
+texture = ExtResource("17_r")
+offset = Vector2(0.0, -21.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/puesto_amazake_450_470"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/puesto_amazake_450_470/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_12")
+
+[node name="banca_nieve_446_384" type="Sprite2D" parent="Escenario"]
+position = Vector2(446.0, 384.0)
+texture = ExtResource("18_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/banca_nieve_446_384"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/banca_nieve_446_384/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_13")
+
+[node name="banca_nieve_214_380" type="Sprite2D" parent="Escenario"]
+position = Vector2(214.0, 380.0)
+texture = ExtResource("18_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/banca_nieve_214_380"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/banca_nieve_214_380/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_13")
+
+[node name="expendedora_nieve_376_444" type="Sprite2D" parent="Escenario"]
+position = Vector2(376.0, 444.0)
+texture = ExtResource("19_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/expendedora_nieve_376_444"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/expendedora_nieve_376_444/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_14")
+
+[node name="lena_nieve_604_448" type="Sprite2D" parent="Escenario"]
+position = Vector2(604.0, 448.0)
+texture = ExtResource("20_r")
+offset = Vector2(0.0, -8.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/lena_nieve_604_448"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/lena_nieve_604_448/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_15")
+
+[node name="cubo_pesca_168_374" type="Sprite2D" parent="Escenario"]
+position = Vector2(168.0, 374.0)
+texture = ExtResource("21_r")
+offset = Vector2(0.0, -5.0)

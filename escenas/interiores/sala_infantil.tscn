@@ -1,0 +1,117 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/sala_infantil.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/estante_cuentos.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/mesa_ninos.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/cojin_rojo.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/cojin_azul.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/cojin_verde.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/estante_juguetes.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/puf_amarillo.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/casita.png" id="10_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(56.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(34.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(40.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(26.0, 4.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "sala_infantil"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="estante_cuentos_60_80" type="Sprite2D" parent="Escenario"]
+position = Vector2(60.0, 80.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/estante_cuentos_60_80"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/estante_cuentos_60_80/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="estante_cuentos_200_80" type="Sprite2D" parent="Escenario"]
+position = Vector2(200.0, 80.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/estante_cuentos_200_80"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/estante_cuentos_200_80/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="mesa_ninos_150_124" type="Sprite2D" parent="Escenario"]
+position = Vector2(150.0, 124.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -10.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/mesa_ninos_150_124"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/mesa_ninos_150_124/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="cojin_rojo_120_126" type="Sprite2D" parent="Escenario"]
+position = Vector2(120.0, 126.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="cojin_azul_180_126" type="Sprite2D" parent="Escenario"]
+position = Vector2(180.0, 126.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="cojin_verde_150_142" type="Sprite2D" parent="Escenario"]
+position = Vector2(150.0, 142.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="cojin_rojo_60_104" type="Sprite2D" parent="Escenario"]
+position = Vector2(60.0, 104.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -4.0)
+
+[node name="estante_juguetes_270_72" type="Sprite2D" parent="Escenario"]
+position = Vector2(270.0, 72.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/estante_juguetes_270_72"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/estante_juguetes_270_72/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="puf_amarillo_240_150" type="Sprite2D" parent="Escenario"]
+position = Vector2(240.0, 150.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -6.0)
+
+[node name="casita_280_156" type="Sprite2D" parent="Escenario"]
+position = Vector2(280.0, 156.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -14.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/casita_280_156"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/casita_280_156/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")

@@ -1,0 +1,109 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/estacion.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/ventanilla_boletos.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/maquina_boletos.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/banco.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/planta_grande.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/paraguero.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/maletas.png" id="8_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(80.0, 10.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(20.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(32.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(12.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(24.0, 4.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "estacion"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="ventanilla_boletos_252_80" type="Sprite2D" parent="Escenario"]
+position = Vector2(252.0, 80.0)
+texture = ExtResource("3_r")
+offset = Vector2(0.0, -17.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/ventanilla_boletos_252_80"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/ventanilla_boletos_252_80/Colision"]
+position = Vector2(0.0, -5.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="maquina_boletos_120_80" type="Sprite2D" parent="Escenario"]
+position = Vector2(120.0, 80.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -17.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/maquina_boletos_120_80"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/maquina_boletos_120_80/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="banco_80_140" type="Sprite2D" parent="Escenario"]
+position = Vector2(80.0, 140.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -7.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/banco_80_140"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/banco_80_140/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="banco_200_150" type="Sprite2D" parent="Escenario"]
+position = Vector2(200.0, 150.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -7.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/banco_200_150"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/banco_200_150/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="planta_grande_300_180" type="Sprite2D" parent="Escenario"]
+position = Vector2(300.0, 180.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -15.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/planta_grande_300_180"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/planta_grande_300_180/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="paraguero_30_170" type="Sprite2D" parent="Escenario"]
+position = Vector2(30.0, 170.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -9.0)
+
+[node name="maletas_116_146" type="Sprite2D" parent="Escenario"]
+position = Vector2(116.0, 146.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -11.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/maletas_116_146"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/maletas_116_146/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_5")

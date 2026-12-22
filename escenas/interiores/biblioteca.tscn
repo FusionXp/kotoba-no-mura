@@ -1,0 +1,194 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/interior.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/biblioteca.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/sombra.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_piel.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_base.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_ropa_3.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_pelo_1.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/jugador_accesorio_1.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/mostrador_biblio.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/estante_libros.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/mesa_lectura.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/silla.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/globo.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/fichero.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/escalera_libros.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interiores/planta_grande.png" id="16_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(80.0, 10.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(64.0, 6.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(66.0, 8.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(12.0, 4.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(22.0, 4.0)
+
+[node name="Interior" type="Node2D"]
+script = ExtResource("1_r")
+y_sort_enabled = true
+lugar = "biblioteca"
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2_r")
+centered = false
+
+[node name="Escenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Vecinos" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="shiori" type="Node2D" parent="Vecinos"]
+position = Vector2(252.0, 84.0)
+
+[node name="Sombra" type="Sprite2D" parent="Vecinos/shiori"]
+position = Vector2(0.0, -1.0)
+texture = ExtResource("3_r")
+
+[node name="Piel" type="Sprite2D" parent="Vecinos/shiori"]
+modulate = Color(0.9725, 0.8784, 0.8, 1.0)
+texture = ExtResource("4_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="Base" type="Sprite2D" parent="Vecinos/shiori"]
+modulate = Color(1.0, 1.0, 1.0, 1.0)
+texture = ExtResource("5_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="Ropa_3" type="Sprite2D" parent="Vecinos/shiori"]
+modulate = Color(0.4157, 0.3529, 0.5412, 1.0)
+texture = ExtResource("6_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="Pelo_1" type="Sprite2D" parent="Vecinos/shiori"]
+modulate = Color(0.1804, 0.1647, 0.2275, 1.0)
+texture = ExtResource("7_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="Accesorio_1" type="Sprite2D" parent="Vecinos/shiori"]
+modulate = Color(1.0, 1.0, 1.0, 1.0)
+texture = ExtResource("8_r")
+offset = Vector2(0.0, -16.0)
+hframes = 5
+vframes = 4
+
+[node name="mostrador_biblio_210_74" type="Sprite2D" parent="Escenario"]
+position = Vector2(210.0, 74.0)
+texture = ExtResource("9_r")
+offset = Vector2(0.0, -17.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/mostrador_biblio_210_74"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/mostrador_biblio_210_74/Colision"]
+position = Vector2(0.0, -5.0)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="estante_libros_56_100" type="Sprite2D" parent="Escenario"]
+position = Vector2(56.0, 100.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -20.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/estante_libros_56_100"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/estante_libros_56_100/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="estante_libros_56_146" type="Sprite2D" parent="Escenario"]
+position = Vector2(56.0, 146.0)
+texture = ExtResource("10_r")
+offset = Vector2(0.0, -20.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/estante_libros_56_146"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/estante_libros_56_146/Colision"]
+position = Vector2(0.0, -3.0)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="mesa_lectura_236_136" type="Sprite2D" parent="Escenario"]
+position = Vector2(236.0, 136.0)
+texture = ExtResource("11_r")
+offset = Vector2(0.0, -15.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/mesa_lectura_236_136"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/mesa_lectura_236_136/Colision"]
+position = Vector2(0.0, -4.0)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="silla_216_154" type="Sprite2D" parent="Escenario"]
+position = Vector2(216.0, 154.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -9.0)
+
+[node name="silla_256_154" type="Sprite2D" parent="Escenario"]
+position = Vector2(256.0, 154.0)
+texture = ExtResource("12_r")
+offset = Vector2(0.0, -9.0)
+
+[node name="globo_120_76" type="Sprite2D" parent="Escenario"]
+position = Vector2(120.0, 76.0)
+texture = ExtResource("13_r")
+offset = Vector2(0.0, -13.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/globo_120_76"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/globo_120_76/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="fichero_116_158" type="Sprite2D" parent="Escenario"]
+position = Vector2(116.0, 158.0)
+texture = ExtResource("14_r")
+offset = Vector2(0.0, -12.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/fichero_116_158"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/fichero_116_158/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_5")
+
+[node name="escalera_libros_20_62" type="Sprite2D" parent="Escenario"]
+position = Vector2(20.0, 62.0)
+texture = ExtResource("15_r")
+offset = Vector2(0.0, -20.0)
+
+[node name="planta_grande_300_180" type="Sprite2D" parent="Escenario"]
+position = Vector2(300.0, 180.0)
+texture = ExtResource("16_r")
+offset = Vector2(0.0, -15.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/planta_grande_300_180"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/planta_grande_300_180/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")
+
+[node name="planta_grande_24_180" type="Sprite2D" parent="Escenario"]
+position = Vector2(24.0, 180.0)
+texture = ExtResource("16_r")
+offset = Vector2(0.0, -15.0)
+
+[node name="Colision" type="StaticBody2D" parent="Escenario/planta_grande_24_180"]
+
+[node name="Forma" type="CollisionShape2D" parent="Escenario/planta_grande_24_180/Colision"]
+position = Vector2(0.0, -2.0)
+shape = SubResource("RectangleShape2D_4")
