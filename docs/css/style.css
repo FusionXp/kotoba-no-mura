@@ -854,6 +854,11 @@ td:first-child {
   color: var(--ink);
 }
 
+.report-line {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
 /* Footer */
 .site-footer {
   padding: 48px 0;

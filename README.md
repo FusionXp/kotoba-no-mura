@@ -10,6 +10,8 @@ You bought an old house in Kotobamura, a rural village in Japan, but you don't s
 
 **Website:** https://fusionxp.github.io/kotoba-no-mura/
 
+**Play now:** [in your browser](https://fusionxp.github.io/kotoba-no-mura/jugar/) · [download for Windows](https://fusionxp.github.io/kotoba-no-mura/descargas/KotobaNoMura-v0.1-Windows.zip) (46 MB)
+
 ## Features
 
 - **Story:** 12 chapters, from the train station to New Year, with 46 lessons (JLPT N5 and N4)
@@ -36,16 +38,21 @@ You bought an old house in Kotobamura, a rural village in Japan, but you don't s
 
 ## How to run
 
+### Windows
+
+1. Download [KotobaNoMura-v0.1-Windows.zip](https://fusionxp.github.io/kotoba-no-mura/descargas/KotobaNoMura-v0.1-Windows.zip) and unzip it.
+2. Open `KotobaNoMura.exe`. If Windows SmartScreen appears, click **More info → Run anyway** (the game is not code-signed yet).
+
+### From source
+
 1. Install [Godot 4.7](https://godotengine.org/) (standard version).
 2. Open Godot, choose **Import** and select `project.godot`.
 3. Press **F5** to play.
 
-## Web build
+## Builds
 
-The `Web` export preset writes the game to `docs/jugar/`, so GitHub Pages serves it at `/jugar/`.
-
-1. In Godot, go to **Project → Export…**, choose **Web** and click **Export Project**.
-2. Commit the new files in `docs/jugar/` and push.
+- **Web:** the `Web` export preset writes the game to `docs/jugar/`, so GitHub Pages serves it at `/jugar/`. In Godot, go to **Project → Export…**, choose **Web** and click **Export Project** (without debug).
+- **Windows:** export the `Windows` preset to `build/KotobaNoMura.exe` (ignored by git), zip it with `LEEME.txt` and put the zip in `docs/descargas/`.
 
 ## Project structure
 
@@ -76,8 +83,9 @@ If a line has no audio, the game uses the system voice and writes it to `user://
 - [x] Farm, Tokyo, snowy mountain and new school rooms
 - [ ] Redesign of the village buildings
 - [ ] Voices for every line
-- [ ] Web build on GitHub Pages
-- [ ] Windows download
+- [x] Web build on GitHub Pages
+- [x] Windows download
+- [ ] Android, macOS and Linux builds
 
 Found a bug? [Open an issue](https://github.com/FusionXp/kotoba-no-mura/issues).
 
