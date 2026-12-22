@@ -127,23 +127,247 @@
     <section id="villagers" class="section section-alt" aria-labelledby="villagers-title">
       <div class="wrap">
         <h2 id="villagers-title">Tus vecinos, cada uno con su historia</h2>
-        <p class="section-lead">Cada vecino tiene horario, casa y frases según el lugar, el clima y la fiesta del día. Al principio solo sabes cómo se ven; su nombre lo aprendes cuando se hacen amigos. Rei, Minori y Shiori tienen su propia historia de romance, con una confesión solo en japonés.</p>
+        <p class="section-lead">Cada vecino tiene horario, casa y frases según el lugar, el clima y la fiesta del día. Al principio solo sabes cómo se ven; su nombre lo aprendes cuando se hacen amigos. Rei, Minori y Shiori tienen su propia historia de romance, con una confesión solo en japonés. Haz clic en un vecino para conocerlo.</p>
         <ul class="people">
-          <li class="person"><img class="pixel" src="img/personajes/kenta.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">けんた</span><span>Kenta</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/hige.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">ひげ</span><span>Hige</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/hana.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">はな</span><span>Hana</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/tanaka.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">たなか</span><span>Tanaka</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/daisuke.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">だいすけ</span><span>Daisuke</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/yuki.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">ゆき</span><span>Yuki</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/mori.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">もり</span><span>Mori</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/emi.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">えみ</span><span>Emi</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/ryou.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">りょう</span><span>Ryou</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/ekiin.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">ささき</span><span>Sasaki</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/rei.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">れい</span><span>Rei</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/minori.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">みのり</span><span>Minori</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/shiori.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">しおり</span><span>Shiori</span></li>
-          <li class="person"><img class="pixel" src="img/personajes/ishida.png" alt="" width="72" height="72" loading="lazy"><span class="person-jp" lang="ja">いしだ</span><span>Ishida</span></li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-kenta" aria-label="Ver la descripción de Kenta">
+              <img class="pixel" src="img/personajes/kenta.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">けんた</span>
+              <span>Kenta</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-hige" aria-label="Ver la descripción de Hige">
+              <img class="pixel" src="img/personajes/hige.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">ひげ</span>
+              <span>Hige</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-hana" aria-label="Ver la descripción de Hana">
+              <img class="pixel" src="img/personajes/hana.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">はな</span>
+              <span>Hana</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-tanaka" aria-label="Ver la descripción de Tanaka">
+              <img class="pixel" src="img/personajes/tanaka.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">たなか</span>
+              <span>Tanaka</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-daisuke" aria-label="Ver la descripción de Daisuke">
+              <img class="pixel" src="img/personajes/daisuke.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">だいすけ</span>
+              <span>Daisuke</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-yuki" aria-label="Ver la descripción de Yuki">
+              <img class="pixel" src="img/personajes/yuki.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">ゆき</span>
+              <span>Yuki</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-mori" aria-label="Ver la descripción de Mori">
+              <img class="pixel" src="img/personajes/mori.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">もり</span>
+              <span>Mori</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-emi" aria-label="Ver la descripción de Emi">
+              <img class="pixel" src="img/personajes/emi.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">えみ</span>
+              <span>Emi</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-ryou" aria-label="Ver la descripción de Ryou">
+              <img class="pixel" src="img/personajes/ryou.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">りょう</span>
+              <span>Ryou</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-ekiin" aria-label="Ver la descripción de Sasaki">
+              <img class="pixel" src="img/personajes/ekiin.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">ささき</span>
+              <span>Sasaki</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-rei" aria-label="Ver la descripción de Rei">
+              <img class="pixel" src="img/personajes/rei.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">れい</span>
+              <span>Rei</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-minori" aria-label="Ver la descripción de Minori">
+              <img class="pixel" src="img/personajes/minori.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">みのり</span>
+              <span>Minori</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-shiori" aria-label="Ver la descripción de Shiori">
+              <img class="pixel" src="img/personajes/shiori.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">しおり</span>
+              <span>Shiori</span>
+            </button>
+          </li>
+          <li>
+            <button class="person" type="button" popovertarget="villager-ishida" aria-label="Ver la descripción de Ishida">
+              <img class="pixel" src="img/personajes/ishida.png" alt="" width="72" height="72" loading="lazy">
+              <span class="person-jp" lang="ja">いしだ</span>
+              <span>Ishida</span>
+            </button>
+          </li>
         </ul>
+      </div>
+      <div class="villager-card" id="villager-kenta" popover role="dialog" aria-labelledby="villager-kenta-name">
+        <img class="pixel villager-portrait" src="img/personajes/kenta.png" alt="Retrato de Kenta" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-kenta-name">Kenta <span lang="ja">けんた</span></h3>
+          <p class="villager-meaning">健太 · «sano y fuerte»</p>
+          <p>Un niño travieso de 8 años que te recibe en la estación. Vive con su abuela Hana y sueña con ser conductor de tren.</p>
+          <p class="villager-role">Te enseña las vocales あいうえお.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-kenta" popovertargetaction="hide" aria-label="Cerrar la descripción de Kenta">×</button>
+      </div>
+      <div class="villager-card" id="villager-hige" popover role="dialog" aria-labelledby="villager-hige-name">
+        <img class="pixel villager-portrait" src="img/personajes/hige.png" alt="Retrato de Hige" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-hige-name">Hige <span lang="ja">ひげ</span></h3>
+          <p class="villager-meaning">ひげ · «bigotes»</p>
+          <p>Un gato gris y flojo que duerme frente a tu casa. Era el gato del antiguo dueño y habla un poquito de español.</p>
+          <p class="villager-role">Acompaña a Kenta desde el primer día.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-hige" popovertargetaction="hide" aria-label="Cerrar la descripción de Hige">×</button>
+      </div>
+      <div class="villager-card" id="villager-hana" popover role="dialog" aria-labelledby="villager-hana-name">
+        <img class="pixel villager-portrait" src="img/personajes/hana.png" alt="Retrato de Hana" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-hana-name">Hana <span lang="ja">はな</span></h3>
+          <p class="villager-meaning">花 · «flor»</p>
+          <p>Una abuelita de 78 años, abuela de Kenta. Siempre regala comida, cuida sus flores y cocina contigo.</p>
+          <p class="villager-role">Te enseña saludos, a presentarte y la familia.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-hana" popovertargetaction="hide" aria-label="Cerrar la descripción de Hana">×</button>
+      </div>
+      <div class="villager-card" id="villager-tanaka" popover role="dialog" aria-labelledby="villager-tanaka-name">
+        <img class="pixel villager-portrait" src="img/personajes/tanaka.png" alt="Retrato de Tanaka" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-tanaka-name">Tanaka <span lang="ja">たなか</span></h3>
+          <p class="villager-meaning">田中 · el dueño del konbini</p>
+          <p>Un señor gruñón de 55 años que habla poco. Trabajó 20 años en una oficina de Tokio y volvió agotado.</p>
+          <p class="villager-role">Te enseña katakana, los números y cómo comprar.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-tanaka" popovertargetaction="hide" aria-label="Cerrar la descripción de Tanaka">×</button>
+      </div>
+      <div class="villager-card" id="villager-daisuke" popover role="dialog" aria-labelledby="villager-daisuke-name">
+        <img class="pixel villager-portrait" src="img/personajes/daisuke.png" alt="Retrato de Daisuke" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-daisuke-name">Daisuke <span lang="ja">だいすけ</span></h3>
+          <p class="villager-meaning">大輔 · el pescador</p>
+          <p>Un pescador relajado de 40 años que siempre bromea. Te enseña a pescar en el río.</p>
+          <p class="villager-role">Te enseña verbos y el clima.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-daisuke" popovertargetaction="hide" aria-label="Cerrar la descripción de Daisuke">×</button>
+      </div>
+      <div class="villager-card" id="villager-yuki" popover role="dialog" aria-labelledby="villager-yuki-name">
+        <img class="pixel villager-portrait" src="img/personajes/yuki.png" alt="Retrato de Yuki" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-yuki-name">Yuki <span lang="ja">ゆき</span></h3>
+          <p class="villager-meaning">雪 · «nieve»</p>
+          <p>Una estudiante alegre de 22 años que volvió de Osaka para cuidar la tienda familiar. Quiere aprender español.</p>
+          <p class="villager-role">Te enseña adjetivos, el festival y tus primeros kanji.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-yuki" popovertargetaction="hide" aria-label="Cerrar la descripción de Yuki">×</button>
+      </div>
+      <div class="villager-card" id="villager-mori" popover role="dialog" aria-labelledby="villager-mori-name">
+        <img class="pixel villager-portrait" src="img/personajes/mori.png" alt="Retrato de Mori" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-mori-name">Mori <span lang="ja">もり</span></h3>
+          <p class="villager-meaning">森 · «bosque»</p>
+          <p>El jefe del municipio, serio y formal, de 62 años. Es el padre de Shiori y muy estricto con los papeles.</p>
+          <p class="villager-role">Te enseña japonés formal y la forma ます.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-mori" popovertargetaction="hide" aria-label="Cerrar la descripción de Mori">×</button>
+      </div>
+      <div class="villager-card" id="villager-emi" popover role="dialog" aria-labelledby="villager-emi-name">
+        <img class="pixel villager-portrait" src="img/personajes/emi.png" alt="Retrato de Emi" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-emi-name">Emi <span lang="ja">えみ</span></h3>
+          <p class="villager-meaning">えみ · la maestra</p>
+          <p>La maestra nueva de la escuela. Llegó al pueblo después de verlo en las noticias y le encantan los niños y los libros.</p>
+          <p class="villager-role">Aparece cuando la escuela vuelve a abrir.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-emi" popovertargetaction="hide" aria-label="Cerrar la descripción de Emi">×</button>
+      </div>
+      <div class="villager-card" id="villager-ryou" popover role="dialog" aria-labelledby="villager-ryou-name">
+        <img class="pixel villager-portrait" src="img/personajes/ryou.png" alt="Retrato de Ryou" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-ryou-name">Ryou <span lang="ja">りょう</span></h3>
+          <p class="villager-meaning">りょう · el viejo amigo</p>
+          <p>El amigo de la infancia de Daisuke. Se fue a la ciudad hace 10 años y vuelve con una maleta y muchas dudas.</p>
+          <p class="villager-role">Vive en los apartamentos Aoba.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-ryou" popovertargetaction="hide" aria-label="Cerrar la descripción de Ryou">×</button>
+      </div>
+      <div class="villager-card" id="villager-ekiin" popover role="dialog" aria-labelledby="villager-ekiin-name">
+        <img class="pixel villager-portrait" src="img/personajes/ekiin.png" alt="Retrato de Sasaki" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-ekiin-name">Sasaki <span lang="ja">ささき</span></h3>
+          <p class="villager-meaning">ささき · el jefe de estación</p>
+          <p>El jefe de la estación del pueblo. Da los avisos por el altavoz y espera el tren local de las 8:15 y las 17:40.</p>
+          <p class="villager-role">Siempre está en el andén.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-ekiin" popovertargetaction="hide" aria-label="Cerrar la descripción de Sasaki">×</button>
+      </div>
+      <div class="villager-card" id="villager-rei" popover role="dialog" aria-labelledby="villager-rei-name">
+        <img class="pixel villager-portrait" src="img/personajes/rei.png" alt="Retrato de Rei" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-rei-name">Rei <span lang="ja">れい</span></h3>
+          <p class="villager-meaning">玲 · «sonido de joyas»</p>
+          <p>La chica de negro del konbini, de 21 años e hija de Tanaka. Le gusta la música y la moda, y dibuja diseños a escondidas.</p>
+          <p class="villager-role">Tiene su propia historia de romance.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-rei" popovertargetaction="hide" aria-label="Cerrar la descripción de Rei">×</button>
+      </div>
+      <div class="villager-card" id="villager-minori" popover role="dialog" aria-labelledby="villager-minori-name">
+        <img class="pixel villager-portrait" src="img/personajes/minori.png" alt="Retrato de Minori" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-minori-name">Minori <span lang="ja">みのり</span></h3>
+          <p class="villager-meaning">実り · «cosecha»</p>
+          <p>La hija alegre del granjero, de 23 años. Canta mientras trabaja y cada animal de la granja tiene nombre.</p>
+          <p class="villager-role">Tiene su propia historia de romance.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-minori" popovertargetaction="hide" aria-label="Cerrar la descripción de Minori">×</button>
+      </div>
+      <div class="villager-card" id="villager-shiori" popover role="dialog" aria-labelledby="villager-shiori-name">
+        <img class="pixel villager-portrait" src="img/personajes/shiori.png" alt="Retrato de Shiori" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-shiori-name">Shiori <span lang="ja">しおり</span></h3>
+          <p class="villager-meaning">栞 · «marcapáginas»</p>
+          <p>La bibliotecaria tímida y formal, de 24 años e hija de Mori. Siempre lleva un libro bajo el brazo.</p>
+          <p class="villager-role">Tiene su propia historia de romance.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-shiori" popovertargetaction="hide" aria-label="Cerrar la descripción de Shiori">×</button>
+      </div>
+      <div class="villager-card" id="villager-ishida" popover role="dialog" aria-labelledby="villager-ishida-name">
+        <img class="pixel villager-portrait" src="img/personajes/ishida.png" alt="Retrato de Ishida" width="144" height="144" loading="lazy">
+        <div class="villager-text">
+          <h3 id="villager-ishida-name">Ishida <span lang="ja">いしだ</span></h3>
+          <p class="villager-meaning">石田 · el granjero</p>
+          <p>El dueño de la granja Ishida y padre de Minori. Le duele la espalda, pero para él el arroz es vida.</p>
+          <p class="villager-role">Te recibe en la granja con su arrozal.</p>
+        </div>
+        <button class="villager-close" type="button" popovertarget="villager-ishida" popovertargetaction="hide" aria-label="Cerrar la descripción de Ishida">×</button>
       </div>
     </section>
 
